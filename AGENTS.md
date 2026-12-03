@@ -2,7 +2,7 @@
 
 ## Scope
 
-Permit is a framework-neutral commercial-entitlement protocol and Racket reference implementation. The default `permit` facade is client-only; issuer operations live under `permit/issuer`. Keep its dependency direction independent: products may use Permit beside Rivet or Glaze, and Commerce may consume `permit/issuer` only through an explicit issuer adapter. Rivet, Glaze, and Permit never depend on Commerce; Rivet and Glaze never depend on Permit. The normative local boundary is `docs/framework-integration.md`; sibling repositories summarize and link to it instead of restating it, so rights and trust-domain changes land here first.
+Permit is a framework-neutral commercial-entitlement protocol and Racket reference implementation. The default `permit` facade is client-only; issuer operations live under `permit/issuer`. Keep its dependency direction independent: products compose Permit independently of their UI runtimes, and Commerce may consume `permit/issuer` only through an explicit issuer adapter. Rivet, Glaze, and Permit never depend on Commerce; Rivet and Glaze never depend on Permit. The normative local boundary is `docs/framework-integration.md`; sibling repositories summarize and link to it instead of restating it, so rights and trust-domain changes land here first.
 
 The five-repository dependency graph, ownership table, change routing, release
 order, and trust boundaries are maintained in Keel's

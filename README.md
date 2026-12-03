@@ -50,14 +50,8 @@ Commercial applications need two properties that are often treated as opposites:
 
 Permit separates those concerns. Long-lived **entitlements** describe commercial rights, optional **activation leases** bind a right to an installation for a limited period, and **trials** remain their own credential type. Products opt into only the layers they need.
 
-Permit composes beside an application framework:
-
-```text
-                         Product
-                       /         \
-              Rivet or Glaze     Permit
-              runtime / update   product rights
-```
+The product composes Permit independently of its UI runtimes. The same
+signed-rights protocol applies across the product’s hosts.
 
 [Rivet](https://github.com/turlamai/rivet) and [Glaze](https://github.com/turlamai/glaze) do not depend on Permit. Update-artifact signing and Permit credential signing also use separate keys and trust policies. See the [framework integration contract](docs/framework-integration.md) for the durable dependency and responsibility boundaries.
 

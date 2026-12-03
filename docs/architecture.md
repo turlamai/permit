@@ -27,7 +27,7 @@ The implementation therefore separates authenticated facts from product policy a
               Commerce issuer adapter -> permit/issuer -> signed files
 ```
 
-Dependencies point inward. The client facade never imports the issuer surface. Permit does not import Rivet, Glaze, payment SDKs, account systems, or network clients.
+Dependencies point inward. The client facade never imports the issuer surface. Permit does not import Rivet, Glaze, Keel, payment SDKs, account systems, or network clients. Product hosts use the same credential verification protocol.
 
 ## Module responsibilities
 

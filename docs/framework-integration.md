@@ -1,15 +1,17 @@
 # Framework integration
 
-Permit is a sibling of an application framework, not a framework subsystem.
-An application may depend on both; Rivet and Glaze do not depend on Permit.
+Products compose Permit independently of their selected application runtimes.
+Rivet and Glaze keep their own hosts and have no dependency on Permit. The
+same signed-rights protocol applies across hosts. The product supplies the
+trust configuration for each host.
 Online products may separately use Commerce, whose explicit issuer adapter may
 consume `permit/issuer`. Permit never depends on Commerce.
 
 ```text
                          Product
                     /       |       \
-             Rivet/Glaze  Permit  Commerce client (optional)
-            runtime/update rights          |
+            UI runtime(s) Permit  Commerce client (optional)
+                           rights          |
                                            v
                                    Commerce service
                                            |
@@ -23,7 +25,7 @@ consume `permit/issuer`. Permit never depends on Commerce.
 | --- | --- |
 | Product | Feature names, editions, commercial policy, authorization UI, credential refresh timing, and the decision to run fully offline or require activation leases |
 | Permit | Signed credential format, trust-store verification, entitlement/trial/activation semantics, policy evaluation, privacy-preserving installation identifiers, and local-trial state |
-| Rivet or Glaze | Application lifecycle, native UI, packaging, platform secure-storage primitives, distribution, and update-artifact verification |
+| Application runtimes | Application lifecycle, UI hosting, packaging, platform secure-storage primitives, distribution, and update-artifact verification |
 | Commerce | Provider/payment orchestration, commercial projections, managed allocation workflows, rights intents, credential issuance/claim delivery, and operator audit |
 | Product or identity service | Stable subject binding, login, account recovery, and customer-facing commercial UX |
 

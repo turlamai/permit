@@ -47,14 +47,7 @@ provider 的 Ed25519 可用性。见[原生加密后端诊断及官方包构建�
 
 Permit 把两者拆开。长期的 **entitlement（权益凭证）** 描述商业权利；可选的 **activation lease（激活租约）** 在有限时间内把权利绑定到某个安装实例；**trial（试用凭证）** 则保持为独立类型。产品只采用自己需要的层级。
 
-Permit 与应用框架并列组合：
-
-```text
-                         产品
-                       /      \
-              Rivet 或 Glaze   Permit
-              运行时 / 更新     产品权益
-```
+产品独立于所用的 UI 运行时接入 Permit，各宿主沿用同一套签名权益协议。
 
 [Rivet](https://github.com/turlamai/rivet) 和 [Glaze](https://github.com/turlamai/glaze) 都不依赖 Permit。更新制品签名与 Permit 凭证签名也始终使用不同的密钥和信任策略。长期依赖方向和职责分工见[框架集成契约](docs/framework-integration.md)。
 
