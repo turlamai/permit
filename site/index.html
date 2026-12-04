@@ -312,6 +312,7 @@ raco permit check --trust-store trust-store.json \
             <div class="kit-container">
                 <span class="kit-kicker" data-i18n="boundary.eyebrow">有意保留的边界</span>
                 <h2 class="kit-h2" data-i18n="boundary.title">它是协议，不是账单公司。</h2>
+                <dl class="kit-facts"><div><dt data-i18n="facts.issuer">签发端</dt><dd data-i18n="facts.issuer.body">私钥与签发策略留在受控环境。</dd></div><div><dt data-i18n="facts.client">应用端</dt><dd data-i18n="facts.client.body">使用公开信任库验证，再判断所请求的产品权益。</dd></div><div><dt data-i18n="facts.offline">离线边界</dt><dd data-i18n="facts.offline.body">未收到新的权益快照时，不能保证立即撤销离线凭证。</dd></div></dl>
                 <div class="kit-prose boundary-prose">
                     <p data-i18n="boundary.body">Permit 不负责支付、账号、定价、税务或托管计量。可选 Commerce 通过显式 issuer 边界协调商业流程，验证核心不依赖它。</p>
                 </div>
@@ -371,7 +372,7 @@ raco permit check --trust-store trust-store.json \
             </div>
             <div class="kit-footer-bottom">
                 <span data-i18n="footer.copyright">© 2026 TurLamAI · Apache-2.0 · 离线优先，隐私默认。</span>
-                <span class="kit-mono">site-kit v1.0.2</span>
+                <span class="kit-mono">site-kit v1.1.0</span>
             </div>
         </div>
     </footer>
@@ -474,7 +475,13 @@ raco permit check --trust-store trust-store.json \
     "footer.family": "家族",
     "footer.legal": "条款",
     "footer.portal": "全部产品",
-    "footer.copyright": "© 2026 TurLamAI · Apache-2.0 · 离线优先，隐私默认。"
+    "footer.copyright": "© 2026 TurLamAI · Apache-2.0 · 离线优先，隐私默认。",
+    "facts.issuer": "签发端",
+    "facts.issuer.body": "私钥与签发策略留在受控环境。",
+    "facts.client": "应用端",
+    "facts.client.body": "使用公开信任库验证，再判断所请求的产品权益。",
+    "facts.offline": "离线边界",
+    "facts.offline.body": "未收到新的权益快照时，不能保证立即撤销离线凭证。"
   },
   "en": {
     "nav.why": "Why",
@@ -562,7 +569,13 @@ raco permit check --trust-store trust-store.json \
     "footer.family": "Family",
     "footer.legal": "Legal",
     "footer.portal": "All products",
-    "footer.copyright": "© 2026 TurLamAI · Apache-2.0 · Offline-first, private by default."
+    "footer.copyright": "© 2026 TurLamAI · Apache-2.0 · Offline-first, private by default.",
+    "facts.issuer": "Issuer",
+    "facts.issuer.body": "Private keys and issuance policy stay in a controlled environment.",
+    "facts.client": "Application",
+    "facts.client.body": "Verify with public trust, then evaluate the requested product right.",
+    "facts.offline": "Offline boundary",
+    "facts.offline.body": "Offline credentials cannot be assumed instantly revoked without a fresh rights snapshot."
   }
 }</script>
 </body>
