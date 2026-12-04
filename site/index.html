@@ -82,8 +82,8 @@
         <section class="kit-hero">
             <div class="kit-container">
                 <span class="kit-eyebrow" data-i18n="hero.eyebrow">Protocol v1 · Ed25519 · Apache-2.0</span>
-                <h1><span data-i18n="hero.h1">签一次，</span> <span class="kit-accent-word" data-i18n="hero.h1-accent">到处都能验。</span></h1>
-                <p class="kit-lead" data-i18n="hero.lede">Permit 给独立软件一套小而开放的产品权益格式：离线可验证，需要时也能在线管理。</p>
+                <h1><span data-i18n="hero.h1">让产品权益，</span> <span class="kit-accent-word" data-i18n="hero.h1-accent">离线可验证。</span></h1>
+                <p class="kit-lead" data-i18n="hero.lede">Permit 是框架无关的签名权益协议与 Racket 参考实现。签发端持私钥，应用端用公钥信任库验证凭证，再按产品、有效期与功能政策做授权判断。</p>
                 <div class="kit-btn-row">
                     <div class="kit-install" role="group" aria-label="Install command">
                         <span class="kit-install-prompt" aria-hidden="true">$</span>
@@ -91,7 +91,7 @@
                     </div>
                 </div>
                 <div class="kit-btn-row">
-                    <a class="kit-btn kit-btn--primary" href="#start" data-i18n="hero.start">快速开始</a>
+                    <a class="kit-btn kit-btn--primary" href="#start" data-i18n="hero.start">完成第一次签发与验证</a>
                     <a class="kit-btn kit-btn--secondary" href="https://github.com/turlamai/permit/blob/main/docs/protocol-v1.md" data-i18n="hero.spec">阅读 Protocol v1</a>
                 </div>
                 <div class="kit-platforms hero-proof" aria-label="Core properties">
@@ -101,16 +101,16 @@
                 </div>
 
                 <!-- Signed credential showpiece -->
-                <div class="credential-stage" aria-label="Signed Permit credential">
+                <div class="credential-stage" aria-label="Illustrative Permit credential">
                     <div class="orbit orbit-one" aria-hidden="true"></div>
                     <div class="orbit orbit-two" aria-hidden="true"></div>
                     <article class="credential-card">
                         <div class="credential-head">
                             <div>
-                                <span class="micro" data-i18n="credential.label">签名凭证</span>
+                                <span class="micro" data-i18n="credential.label">凭证示意</span>
                                 <h2>permit/v1</h2>
                             </div>
-                            <span class="verified"><span>✓</span> <span data-i18n="credential.verified">已验证</span></span>
+                            <span class="verified"><span aria-hidden="true">○</span> <span data-i18n="credential.verified">示意状态</span></span>
                         </div>
                         <dl>
                             <div><dt>type</dt><dd>entitlement</dd></div>
@@ -279,27 +279,31 @@
         <section id="start" class="kit-section kit-section--alt">
             <div class="kit-container">
                 <span class="kit-kicker" data-i18n="start.eyebrow">RACKET 参考实现</span>
-                <h2 class="kit-h2" data-i18n="start.title">从零到验证通过。</h2>
-                <p class="kit-lead" data-i18n="start.lede">安装包、生成密钥对、签一个 payload，再只用公开信任库完成验证。</p>
+                <h2 class="kit-h2" data-i18n="start.title">从签发到验证，再到产品决策。</h2>
+                <p class="kit-lead" data-i18n="start.lede">使用合成样例，在私有签发工作区生成测试密钥、准备 payload、签发凭证，再用公钥信任库验证及检查权益。验签成功不等于某项功能一定获授权。</p>
                 <div class="terminal" aria-label="Permit command line example">
                     <div class="terminal-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>permit — shell</span></div>
-                    <pre><code><span class="prompt">$</span> raco pkg install --auto \
-  --name permit https://github.com/turlamai/permit.git
+                    <pre><code>raco pkg install --auto --name permit https://github.com/turlamai/permit.git
+raco permit doctor
 
-<span class="prompt">$</span> raco permit keygen \
-  --private private-key.der \
-  --public public-key.der \
-  --trust-store trust-store.json \
-  --key-id license-2026 \
-  --issuer com.example
+raco permit keygen --private private-key.der \
+  --public public-key.der --trust-store trust-store.json \
+  --key-id entitlement-2026 --issuer com.example \
+  --purpose entitlement
 
-<span class="prompt">$</span> raco permit verify \
-  --trust-store trust-store.json \
+# Prepare entitlement.json using the guide and synthetic example.
+raco permit issue --key private-key.der \
+  --key-id entitlement-2026 --trust-store trust-store.json \
+  --payload entitlement.json --output entitlement.permit.json
+
+raco permit verify --trust-store trust-store.json \
   --credential entitlement.permit.json
 
-<span class="ok">✓ verified entitlement</span></code></pre>
+raco permit check --trust-store trust-store.json \
+  --credential entitlement.permit.json \
+  --product example-app --edition pro</code></pre>
                 </div>
-                <p class="start-source"><a class="text-link" href="https://github.com/turlamai/permit" data-i18n="start.source">查看源码与测试向量 →</a></p>
+                <p class="start-source"><a class="text-link" href="https://github.com/turlamai/permit/blob/main/docs/getting-started.md" data-zh-href="https://github.com/turlamai/permit/blob/main/docs/getting-started.zh-CN.md" data-en-href="https://github.com/turlamai/permit/blob/main/docs/getting-started.md" data-i18n="start.source">完整入门步骤与测试样例 →</a></p>
             </div>
         </section>
 
@@ -309,7 +313,7 @@
                 <span class="kit-kicker" data-i18n="boundary.eyebrow">有意保留的边界</span>
                 <h2 class="kit-h2" data-i18n="boundary.title">它是协议，不是账单公司。</h2>
                 <div class="kit-prose boundary-prose">
-                    <p data-i18n="boundary.body">Permit v0.1 不实现支付、账号、定价、税务、邮件、管理后台、托管计量或许可证服务器。家族内从支付到权益的流程由 Commerce 负责，并通过显式 issuer 边界签发凭证；它不进入验证核心。</p>
+                    <p data-i18n="boundary.body">Permit 不负责支付、账号、定价、税务或托管计量。可选 Commerce 通过显式 issuer 边界协调商业流程，验证核心不依赖它。</p>
                 </div>
             </div>
         </section>
@@ -373,110 +377,194 @@
     </footer>
 
     <!-- Dictionaries: zh canonical, en complete. -->
-    <script type="application/json" id="kit-i18n">
-    {
-        "__meta__": {
-            "zh": { "title": "Permit — 签名的产品权益", "description": "离线可验证、在线可管理的签名产品权益。开放协议与 Racket 参考实现。" },
-            "en": { "title": "Permit — Signed product rights", "description": "Offline-verifiable, online-manageable signed product entitlements. An open protocol and Racket reference implementation." }
-        },
-        "zh": {
-            "nav.why": "为什么", "nav.models": "产品模型", "nav.protocol": "协议", "nav.start": "快速开始", "nav.github": "GitHub",
-            "hero.eyebrow": "Protocol v1 · Ed25519 · Apache-2.0",
-            "hero.h1": "签一次，", "hero.h1-accent": "到处都能验。",
-            "hero.lede": "Permit 给独立软件一套小而开放的产品权益格式：离线可验证，需要时也能在线管理。",
-            "hero.start": "快速开始", "hero.spec": "阅读 Protocol v1",
-            "proof.offline": "离线可验证", "proof.online": "在线可管理", "proof.framework": "与框架无关",
-            "credential.label": "签名凭证", "credential.verified": "已验证", "credential.public": "公开信任", "credential.payload": "精确 payload",
-            "why.eyebrow": "缺失的产品层", "why.title": "付款，不等于权限。",
-            "why.p1": "支付事件只能证明钱已到账，账号只能证明用户身份。它们都不能给已安装的应用一个长期、可携带的答案：“这个用户现在可以运行什么？”",
-            "why.p2": "Permit 把答案变成签名制品。应用用已经信任的公钥在本地验证；Commerce 或其他明确的签发服务可以签发或刷新凭证，但授权判断不依赖服务此刻是否在线。",
-            "principle.one.title": "精确字节，没有歧义",
-            "principle.one.body": "Ed25519 对解码后的 payload 字节做精确签名。验证端绝不先解析 JSON、重新序列化，再验签。",
-            "principle.two.title": "权益不随网络消失",
-            "principle.two.body": "长期 entitlement 可以独立成立；只有当产品策略需要在线控制时，才叠加短期 activation lease。",
-            "principle.three.title": "商业策略不锁进平台",
-            "principle.three.body": "Permit 可以与 Rivet、Glaze、原生应用或其他运行时并列使用；应用框架不拥有商业授权策略。",
-            "models.eyebrow": "一套词汇，三种独立时间窗", "models.title": "表达你真正售卖的产品。",
-            "models.lede": "使用权、更新资格和新发布功能的访问权，是三件互相独立的事实。",
-            "models.model": "模型", "models.use": "使用", "models.updates": "更新", "models.features": "新功能",
-            "models.perpetual": "永久买断", "models.forever": "永久", "models.open": "不限或限定",
-            "models.maintenanceModel": "永久使用 + 更新维护期", "models.featureModel": "永久使用 + 新功能窗口",
-            "models.maintenance": "维护期", "models.featureWindow": "新功能窗口",
-            "models.subscription": "订阅", "models.untilEnd": "到订阅结束", "models.policy": "按策略",
-            "models.trial": "试用", "models.untilTrial": "到试用结束",
-            "models.note": "团队、实名席位、设备、并发席位、套餐、版本、附加项和标量能力分别表达——没有含义过载的“许可证数量”。",
-            "protocol.eyebrow": "核心很小，层级明确", "protocol.title": "先验证，再解释。",
-            "protocol.one.title": "信封", "protocol.one.body": "解码 payload 和签名；拒绝未知协议版本和算法。",
-            "protocol.two.title": "信任", "protocol.two.body": "通过 key_id 解析 next、active、retired 或 revoked 状态。",
-            "protocol.three.title": "签名", "protocol.three.body": "在使用任何声明之前，对精确 payload 字节完成 Ed25519 验证。",
-            "protocol.four.title": "策略", "protocol.four.body": "判断产品、版本、时间窗、授权项、安装实例和可选租约。",
-            "layers.entitlement": "长期商业权益", "layers.activation": "可选的安装租约", "layers.trial": "独立的试用权益",
-            "rotation.eyebrow": "无需停机切换的密钥轮换", "rotation.title": "在需要之前，先把明天的信任发出去。",
-            "rotation.next": "已预置到客户端", "rotation.active": "当前签发", "rotation.retired": "保留历史截止线", "rotation.revoked": "立即拒绝",
-            "start.eyebrow": "RACKET 参考实现", "start.title": "从零到验证通过。",
-            "start.lede": "安装包、生成密钥对、签一个 payload，再只用公开信任库完成验证。",
-            "start.source": "查看源码与测试向量 →",
-            "boundary.eyebrow": "有意保留的边界", "boundary.title": "它是协议，不是账单公司。",
-            "boundary.body": "Permit v0.1 不实现支付、账号、定价、税务、邮件、管理后台、托管计量或许可证服务器。家族内从支付到权益的流程由 Commerce 负责，并通过显式 issuer 边界签发凭证；它不进入验证核心。",
-            "adoption.kicker": "选型判断", "adoption.title": "先完成一个可验证的结果。",
-            "adoption.p1": "需要签名且可离线验证的权益时，在应用旁组合 Permit。从 entitlement 开始；只有产品明确需要在线租约时才增加 activation。免费产品不需要授权子系统。",
-            "adoption.p2": "Racket 实现需要包声明的运行时与加密依赖。Protocol v1 已实现，但尚未宣布稳定 1.0 兼容承诺。独立验证器必须执行权威测试向量。",
-            "adoption.p3": "签发私钥留在签发端，客户端仅持公钥信任库。先验签，再判断产品、时间和功能政策。revision 替换客户端已收到的快照，不会立即撤销离线凭据。为永久权益保留备份和轮换路径，权益密钥与更新、发行者密钥分离。",
-            "adoption.link": "入门、兼容与支持",
-            "footer.tagline": "给独立软件的签名产品权益。",
-            "footer.product": "产品", "footer.family": "家族", "footer.legal": "条款", "footer.portal": "全部产品",
-            "footer.copyright": "© 2026 TurLamAI · Apache-2.0 · 离线优先，隐私默认。"
-        },
-        "en": {
-            "nav.why": "Why", "nav.models": "Models", "nav.protocol": "Protocol", "nav.start": "Quick start", "nav.github": "GitHub",
-            "hero.eyebrow": "Protocol v1 · Ed25519 · Apache-2.0",
-            "hero.h1": "Sign once.", "hero.h1-accent": "Authorize anywhere.",
-            "hero.lede": "Permit gives independent software a small, open format for product rights that work offline and stay manageable online.",
-            "hero.start": "Get started", "hero.spec": "Read Protocol v1",
-            "proof.offline": "Offline-verifiable", "proof.online": "Online-manageable", "proof.framework": "Framework-neutral",
-            "credential.label": "SIGNED CREDENTIAL", "credential.verified": "verified", "credential.public": "public trust", "credential.payload": "exact payload",
-            "why.eyebrow": "THE MISSING PRODUCT LAYER", "why.title": "Payments are not permissions.",
-            "why.p1": "A payment event proves that money moved. An account proves identity. Neither gives an installed app a durable, portable answer to \u201cwhat may this user run right now?\u201d",
-            "why.p2": "Permit turns that answer into a signed artifact. The application verifies it locally with public keys it already trusts. Commerce or another explicit issuer service may issue or refresh credentials, but authorization never depends on that service being reachable.",
-            "principle.one.title": "Exact bytes, no ambiguity",
-            "principle.one.body": "Ed25519 signs the decoded payload bytes exactly. Verifiers never parse and re-serialize JSON before checking the signature.",
-            "principle.two.title": "Rights outlive connectivity",
-            "principle.two.body": "Long-lived entitlements stand on their own. Products add short-lived activation leases only when their policy needs online control.",
-            "principle.three.title": "Policy without platform lock-in",
-            "principle.three.body": "Permit sits beside Rivet, Glaze, native apps, or any other runtime. The application framework never owns commercial policy.",
-            "models.eyebrow": "ONE VOCABULARY, DISTINCT WINDOWS", "models.title": "Model the product you actually sell.",
-            "models.lede": "Use rights, update eligibility, and access to newly published features are independent facts.",
-            "models.model": "Model", "models.use": "Use", "models.updates": "Updates", "models.features": "New features",
-            "models.perpetual": "Perpetual purchase", "models.forever": "Forever", "models.open": "Open or bounded",
-            "models.maintenanceModel": "Perpetual + maintenance", "models.featureModel": "Perpetual + feature window",
-            "models.maintenance": "Maintenance window", "models.featureWindow": "Feature window",
-            "models.subscription": "Subscription", "models.untilEnd": "Until term end", "models.policy": "By policy",
-            "models.trial": "Trial", "models.untilTrial": "Until trial end",
-            "models.note": "Teams, named seats, devices, concurrent seats, bundles, editions, add-ons, and scalar capabilities remain separate claims — no overloaded \u201clicense count.\u201d",
-            "protocol.eyebrow": "SMALL CORE, EXPLICIT LAYERS", "protocol.title": "Verify first. Interpret second.",
-            "protocol.one.title": "Envelope", "protocol.one.body": "Decode the payload and signature. Reject unknown protocol versions and algorithms.",
-            "protocol.two.title": "Trust", "protocol.two.body": "Resolve key_id through next, active, retired, or revoked trust-store state.",
-            "protocol.three.title": "Signature", "protocol.three.body": "Verify Ed25519 over the exact payload bytes before claims are used.",
-            "protocol.four.title": "Policy", "protocol.four.body": "Evaluate product, version, time windows, grants, installation, and optional lease.",
-            "layers.entitlement": "Durable commercial right", "layers.activation": "Optional installation lease", "layers.trial": "Independent evaluation right",
-            "rotation.eyebrow": "KEY ROTATION WITHOUT A FLAG DAY", "rotation.title": "Ship tomorrow's trust before you need it.",
-            "rotation.next": "staged in clients", "rotation.active": "signing now", "rotation.retired": "historical cutoff", "rotation.revoked": "rejected immediately",
-            "start.eyebrow": "RACKET REFERENCE IMPLEMENTATION", "start.title": "From zero to verified.",
-            "start.lede": "Install the package, generate a key pair, sign a payload, then verify it with only the public trust store.",
-            "start.source": "Browse source and test vectors →",
-            "boundary.eyebrow": "A DELIBERATE BOUNDARY", "boundary.title": "A protocol, not a billing company.",
-            "boundary.body": "Permit v0.1 does not implement payments, accounts, pricing, tax, email, dashboards, hosted metering, or a license server. Commerce owns the family payment-to-rights workflow and may issue credentials through the explicit issuer boundary; it does not belong in the verification core.",
-            "adoption.kicker": "Choosing", "adoption.title": "Build one verifiable result.",
-            "adoption.p1": "Compose Permit beside an application when signed, offline-verifiable rights are needed. Start with an entitlement and omit activation unless the product explicitly needs an online lease. Free products do not need a licensing subsystem.",
-            "adoption.p2": "The Racket implementation requires the runtime and crypto dependencies declared by the package. Protocol v1 is implemented, but a stable 1.0 compatibility promise has not been declared. Independent verifiers must execute the normative vectors.",
-            "adoption.p3": "Keep issuer private keys server-side and public trust stores in clients. Verify first, then evaluate product/time/feature policy. Revisions replace snapshots the client has received; they do not revoke an offline credential immediately. Preserve backup/rotation paths for perpetual rights and separate entitlement keys from update/publisher keys.",
-            "adoption.link": "Getting started, compatibility & support",
-            "footer.tagline": "Signed product rights for independent software.",
-            "footer.product": "Product", "footer.family": "Family", "footer.legal": "Legal", "footer.portal": "All products",
-            "footer.copyright": "© 2026 TurLamAI · Apache-2.0 · Offline-first, private by default."
-        }
+    <script type="application/json" id="kit-i18n">{
+  "__meta__": {
+    "zh": {
+      "title": "Permit — 签名的产品权益",
+      "description": "离线可验证、在线可管理的签名产品权益。开放协议与 Racket 参考实现。"
+    },
+    "en": {
+      "title": "Permit — Signed product rights",
+      "description": "Offline-verifiable, online-manageable signed product entitlements. An open protocol and Racket reference implementation."
     }
-    </script>
+  },
+  "zh": {
+    "nav.why": "为什么",
+    "nav.models": "产品模型",
+    "nav.protocol": "协议",
+    "nav.start": "快速开始",
+    "nav.github": "GitHub",
+    "hero.eyebrow": "Protocol v1 · Ed25519 · Apache-2.0",
+    "hero.h1": "让产品权益，",
+    "hero.h1-accent": "离线可验证。",
+    "hero.lede": "Permit 是框架无关的签名权益协议与 Racket 参考实现。签发端持私钥，应用端用公钥信任库验证凭证，再按产品、有效期与功能政策做授权判断。",
+    "hero.start": "完成第一次签发与验证",
+    "hero.spec": "阅读 Protocol v1",
+    "proof.offline": "离线可验证",
+    "proof.online": "在线可管理",
+    "proof.framework": "与框架无关",
+    "credential.label": "凭证示意",
+    "credential.verified": "示意状态",
+    "credential.public": "公开信任",
+    "credential.payload": "精确 payload",
+    "why.eyebrow": "缺失的产品层",
+    "why.title": "付款，不等于权限。",
+    "why.p1": "支付事件只能证明钱已到账，账号只能证明用户身份。它们都不能给已安装的应用一个长期、可携带的答案：“这个用户现在可以运行什么？”",
+    "why.p2": "Permit 把答案变成签名制品。应用用已经信任的公钥在本地验证；Commerce 或其他明确的签发服务可以签发或刷新凭证，但授权判断不依赖服务此刻是否在线。",
+    "principle.one.title": "精确字节，没有歧义",
+    "principle.one.body": "Ed25519 对解码后的 payload 字节做精确签名。验证端绝不先解析 JSON、重新序列化，再验签。",
+    "principle.two.title": "权益不随网络消失",
+    "principle.two.body": "长期 entitlement 可以独立成立；只有当产品策略需要在线控制时，才叠加短期 activation lease。",
+    "principle.three.title": "商业策略不锁进平台",
+    "principle.three.body": "Permit 可以与 Rivet、Glaze、原生应用或其他运行时并列使用；应用框架不拥有商业授权策略。",
+    "models.eyebrow": "一套词汇，三种独立时间窗",
+    "models.title": "表达你真正售卖的产品。",
+    "models.lede": "使用权、更新资格和新发布功能的访问权，是三件互相独立的事实。",
+    "models.model": "模型",
+    "models.use": "使用",
+    "models.updates": "更新",
+    "models.features": "新功能",
+    "models.perpetual": "永久买断",
+    "models.forever": "永久",
+    "models.open": "不限或限定",
+    "models.maintenanceModel": "永久使用 + 更新维护期",
+    "models.featureModel": "永久使用 + 新功能窗口",
+    "models.maintenance": "维护期",
+    "models.featureWindow": "新功能窗口",
+    "models.subscription": "订阅",
+    "models.untilEnd": "到订阅结束",
+    "models.policy": "按策略",
+    "models.trial": "试用",
+    "models.untilTrial": "到试用结束",
+    "models.note": "团队、实名席位、设备、并发席位、套餐、版本、附加项和标量能力分别表达——没有含义过载的“许可证数量”。",
+    "protocol.eyebrow": "核心很小，层级明确",
+    "protocol.title": "先验证，再解释。",
+    "protocol.one.title": "信封",
+    "protocol.one.body": "解码 payload 和签名；拒绝未知协议版本和算法。",
+    "protocol.two.title": "信任",
+    "protocol.two.body": "通过 key_id 解析 next、active、retired 或 revoked 状态。",
+    "protocol.three.title": "签名",
+    "protocol.three.body": "在使用任何声明之前，对精确 payload 字节完成 Ed25519 验证。",
+    "protocol.four.title": "策略",
+    "protocol.four.body": "判断产品、版本、时间窗、授权项、安装实例和可选租约。",
+    "layers.entitlement": "长期商业权益",
+    "layers.activation": "可选的安装租约",
+    "layers.trial": "独立的试用权益",
+    "rotation.eyebrow": "无需停机切换的密钥轮换",
+    "rotation.title": "在需要之前，先把明天的信任发出去。",
+    "rotation.next": "已预置到客户端",
+    "rotation.active": "当前签发",
+    "rotation.retired": "保留历史截止线",
+    "rotation.revoked": "立即拒绝",
+    "start.eyebrow": "RACKET 参考实现",
+    "start.title": "从签发到验证，再到产品决策。",
+    "start.lede": "使用合成样例，在私有签发工作区生成测试密钥、准备 payload、签发凭证，再用公钥信任库验证及检查权益。验签成功不等于某项功能一定获授权。",
+    "start.source": "完整入门步骤与测试样例 →",
+    "boundary.eyebrow": "有意保留的边界",
+    "boundary.title": "它是协议，不是账单公司。",
+    "boundary.body": "Permit 不负责支付、账号、定价、税务或托管计量。可选 Commerce 通过显式 issuer 边界协调商业流程，验证核心不依赖它。",
+    "adoption.kicker": "选型判断",
+    "adoption.title": "先完成一个可验证的结果。",
+    "adoption.p1": "需要签名且可离线验证的权益时，在应用旁组合 Permit。从 entitlement 开始；只有产品明确需要在线租约时才增加 activation。免费产品不需要授权子系统。",
+    "adoption.p2": "Racket 实现需要包声明的运行时与加密依赖。Protocol v1 已实现，但尚未宣布稳定 1.0 兼容承诺。独立验证器必须执行权威测试向量。",
+    "adoption.p3": "签发私钥留在签发端，客户端仅持公钥信任库。先验签，再判断产品、时间和功能政策。revision 替换客户端已收到的快照，不会立即撤销离线凭据。为永久权益保留备份和轮换路径，权益密钥与更新、发行者密钥分离。",
+    "adoption.link": "入门、兼容与支持",
+    "footer.tagline": "给独立软件的签名产品权益。",
+    "footer.product": "产品",
+    "footer.family": "家族",
+    "footer.legal": "条款",
+    "footer.portal": "全部产品",
+    "footer.copyright": "© 2026 TurLamAI · Apache-2.0 · 离线优先，隐私默认。"
+  },
+  "en": {
+    "nav.why": "Why",
+    "nav.models": "Models",
+    "nav.protocol": "Protocol",
+    "nav.start": "Quick start",
+    "nav.github": "GitHub",
+    "hero.eyebrow": "Protocol v1 · Ed25519 · Apache-2.0",
+    "hero.h1": "Make product rights",
+    "hero.h1-accent": "verifiable offline.",
+    "hero.lede": "Permit is a framework-neutral signed-rights protocol and Racket reference implementation. The issuer keeps the private key; the app verifies credentials with a public trust store, then evaluates product, time and feature policy.",
+    "hero.start": "Issue and verify a first credential",
+    "hero.spec": "Read Protocol v1",
+    "proof.offline": "Offline-verifiable",
+    "proof.online": "Online-manageable",
+    "proof.framework": "Framework-neutral",
+    "credential.label": "ILLUSTRATIVE CREDENTIAL",
+    "credential.verified": "illustrative status",
+    "credential.public": "public trust",
+    "credential.payload": "exact payload",
+    "why.eyebrow": "THE MISSING PRODUCT LAYER",
+    "why.title": "Payments are not permissions.",
+    "why.p1": "A payment event proves that money moved. An account proves identity. Neither gives an installed app a durable, portable answer to “what may this user run right now?”",
+    "why.p2": "Permit turns that answer into a signed artifact. The application verifies it locally with public keys it already trusts. Commerce or another explicit issuer service may issue or refresh credentials, but authorization never depends on that service being reachable.",
+    "principle.one.title": "Exact bytes, no ambiguity",
+    "principle.one.body": "Ed25519 signs the decoded payload bytes exactly. Verifiers never parse and re-serialize JSON before checking the signature.",
+    "principle.two.title": "Rights outlive connectivity",
+    "principle.two.body": "Long-lived entitlements stand on their own. Products add short-lived activation leases only when their policy needs online control.",
+    "principle.three.title": "Policy without platform lock-in",
+    "principle.three.body": "Permit sits beside Rivet, Glaze, native apps, or any other runtime. The application framework never owns commercial policy.",
+    "models.eyebrow": "ONE VOCABULARY, DISTINCT WINDOWS",
+    "models.title": "Model the product you actually sell.",
+    "models.lede": "Use rights, update eligibility, and access to newly published features are independent facts.",
+    "models.model": "Model",
+    "models.use": "Use",
+    "models.updates": "Updates",
+    "models.features": "New features",
+    "models.perpetual": "Perpetual purchase",
+    "models.forever": "Forever",
+    "models.open": "Open or bounded",
+    "models.maintenanceModel": "Perpetual + maintenance",
+    "models.featureModel": "Perpetual + feature window",
+    "models.maintenance": "Maintenance window",
+    "models.featureWindow": "Feature window",
+    "models.subscription": "Subscription",
+    "models.untilEnd": "Until term end",
+    "models.policy": "By policy",
+    "models.trial": "Trial",
+    "models.untilTrial": "Until trial end",
+    "models.note": "Teams, named seats, devices, concurrent seats, bundles, editions, add-ons, and scalar capabilities remain separate claims — no overloaded “license count.”",
+    "protocol.eyebrow": "SMALL CORE, EXPLICIT LAYERS",
+    "protocol.title": "Verify first. Interpret second.",
+    "protocol.one.title": "Envelope",
+    "protocol.one.body": "Decode the payload and signature. Reject unknown protocol versions and algorithms.",
+    "protocol.two.title": "Trust",
+    "protocol.two.body": "Resolve key_id through next, active, retired, or revoked trust-store state.",
+    "protocol.three.title": "Signature",
+    "protocol.three.body": "Verify Ed25519 over the exact payload bytes before claims are used.",
+    "protocol.four.title": "Policy",
+    "protocol.four.body": "Evaluate product, version, time windows, grants, installation, and optional lease.",
+    "layers.entitlement": "Durable commercial right",
+    "layers.activation": "Optional installation lease",
+    "layers.trial": "Independent evaluation right",
+    "rotation.eyebrow": "KEY ROTATION WITHOUT A FLAG DAY",
+    "rotation.title": "Ship tomorrow's trust before you need it.",
+    "rotation.next": "staged in clients",
+    "rotation.active": "signing now",
+    "rotation.retired": "historical cutoff",
+    "rotation.revoked": "rejected immediately",
+    "start.eyebrow": "RACKET REFERENCE IMPLEMENTATION",
+    "start.title": "From issuance to verification to a product decision.",
+    "start.lede": "Use a synthetic example in a private issuer workspace: generate test keys, prepare a payload, issue a credential, verify it with public trust and check rights. A valid signature alone does not authorize a feature.",
+    "start.source": "Full getting-started steps and test examples →",
+    "boundary.eyebrow": "A DELIBERATE BOUNDARY",
+    "boundary.title": "A protocol, not a billing company.",
+    "boundary.body": "Permit does not own payments, accounts, pricing, tax or hosted metering. Optional Commerce orchestrates commercial workflows through an explicit issuer boundary; the verification core does not depend on it.",
+    "adoption.kicker": "Choosing",
+    "adoption.title": "Build one verifiable result.",
+    "adoption.p1": "Compose Permit beside an application when signed, offline-verifiable rights are needed. Start with an entitlement and omit activation unless the product explicitly needs an online lease. Free products do not need a licensing subsystem.",
+    "adoption.p2": "The Racket implementation requires the runtime and crypto dependencies declared by the package. Protocol v1 is implemented, but a stable 1.0 compatibility promise has not been declared. Independent verifiers must execute the normative vectors.",
+    "adoption.p3": "Keep issuer private keys server-side and public trust stores in clients. Verify first, then evaluate product/time/feature policy. Revisions replace snapshots the client has received; they do not revoke an offline credential immediately. Preserve backup/rotation paths for perpetual rights and separate entitlement keys from update/publisher keys.",
+    "adoption.link": "Getting started, compatibility & support",
+    "footer.tagline": "Signed product rights for independent software.",
+    "footer.product": "Product",
+    "footer.family": "Family",
+    "footer.legal": "Legal",
+    "footer.portal": "All products",
+    "footer.copyright": "© 2026 TurLamAI · Apache-2.0 · Offline-first, private by default."
+  }
+}</script>
 </body>
 
 </html>
