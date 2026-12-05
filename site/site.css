@@ -406,3 +406,18 @@ html[data-theme="dark"] .start-links a { color: var(--kit-accent); }
 /* ---------- Icon visibility per theme ---------- */
 html[data-theme="light"] .kit-icon-moon { display: none; }
 html[data-theme="dark"] .kit-icon-sun { display: none; }
+
+/* Bound decorative art, flex items and code to the available width. */
+.kit-install code { min-width: 0; }
+.layer-stack { grid-template-columns: minmax(0, 1fr); }
+.layer, .layer > div, .layer code { min-width: 0; max-width: 100%; }
+.layer > div { flex-wrap: wrap; overflow-wrap: anywhere; }
+.key-timeline > div { min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+    .credential-stage .orbit { display: none; }
+    .credential-card { padding: 16px; }
+    .credential-head, .credential-card .signature { flex-wrap: wrap; }
+    .credential-card .signature code { overflow-wrap: anywhere; }
+    .layer { padding: 12px; }
+    .key-timeline { grid-template-columns: minmax(0, 1fr); }
+}
